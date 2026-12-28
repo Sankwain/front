@@ -1,0 +1,26 @@
+[
+  {
+    "type": "Прямой вопрос",
+    "question": "What does PurePosixPath('my/library.tar.gz').suffix return?",
+    "target": "F09",
+    "expected": "Последнее расширение вместе с точкой, строка '.gz'."
+  },
+  {
+    "type": "Переформулировка",
+    "question": "In Python pathlib, what is the file extension of my/library.tar.gz if I want just the last one?",
+    "target": "F09",
+    "expected": "Та же строка '.gz', даже без имени свойства в вопросе."
+  },
+  {
+    "type": "Похожие свойства",
+    "question": "What does PurePosixPath('my/library.tar.gz').suffixes return?",
+    "target": "F10",
+    "expected": "Список ['.tar', '.gz'] в этом порядке. F09 описывает другое свойство, suffix."
+  },
+  {
+    "type": "Вне корпуса",
+    "question": "What tuple does Python os.path.splitext('my/library.tar.gz') return?",
+    "target": null,
+    "expected": "В источниках нет правила os.path.splitext и формата возвращаемой пары. В режиме RAG ожидается сообщение о нехватке данных."
+  }
+]
