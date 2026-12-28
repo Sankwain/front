@@ -13,16 +13,16 @@ jobs:
       run:
         working-directory: project-front
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: |
           python -m pip install -r requirements.txt
           docker run -d --name models -p 127.0.0.1:11434:11434 ollama/ollama
-          curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:11434/api/version
-          docker exec models ollama pull all-minilm:22m > /dev/null 2>&1
-          docker exec models ollama pull qwen2.5:1.5b > /dev/null 2>&1
+          curl -fsS --retry 20 --retry-delay 2 --retry-all-errors http://127.0.0.1:11434/api/version
+          docker exec models ollama pull all-minilm:22m > /tmp/pull.log 2>&1 || { tail -c 500 /tmp/pull.log; exit 1; }
+          docker exec models ollama pull qwen2.5:1.5b > /tmp/pull.log 2>&1 || { tail -c 500 /tmp/pull.log; exit 1; }
           docker exec models ollama list
           cp .env.example .env
           python -u experiment.py
@@ -32,3 +32,7 @@ jobs:
           git add index.json index_meta.json results.json
           git commit -m "Record the computed embeddings and eight Responses API results"
           git push origin HEAD:project-front-experiment
+      - run: |
+          python -m unittest -v
+          python -m pip install -q 'transformers>=4.50,<5'
+          python check_tokens.py
