@@ -1,4 +1,3 @@
-"""Search by cosine similarity, then compare two independent Responses API calls."""
 import math
 import os
 

@@ -1,4 +1,3 @@
-"""Offline checks. No model server or API key is required."""
 import io
 import os
 import unittest

@@ -1,4 +1,3 @@
-"""Optional length audit using the two models' reference tokenizers."""
 from transformers import AutoTokenizer
 
 from ask import INSTRUCTIONS, prompt

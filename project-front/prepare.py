@@ -1,4 +1,3 @@
-"""Extract complete entries from the offline Python 3.14.6 HTML manual."""
 import json
 import re
 import sys

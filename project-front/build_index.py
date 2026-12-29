@@ -1,4 +1,3 @@
-"""Build a reusable index from corpus.json using an OpenAI-compatible API."""
 import json
 import math
 import os

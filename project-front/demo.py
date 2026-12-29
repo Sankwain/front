@@ -1,4 +1,3 @@
-"""Review the recorded experiment offline without sending requests."""
 from build_index import read
 
 

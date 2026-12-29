@@ -1,4 +1,3 @@
-"""Pilot on five entries, rebuild on the whole corpus, then run four cases."""
 import os
 
 from ask import compare, search
